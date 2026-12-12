@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cayo José César Santos Cortes · Técnico e desenvolvedor</title>
   <meta name="description" content="Técnico de informática certificado Samsung e estudante de Ciência da Computação em Uberlândia/MG. Projetos em Rust, Java e web.">
+  <meta name="theme-color" content="#0c3a2d">
   <meta property="og:title" content="Cayo José César Santos Cortes · Técnico e desenvolvedor">
   <meta property="og:description" content="Da bancada de reparo ao código: projetos em Rust, Java e web.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sparrowcide05-cay.github.io/">
+  <meta property="og:image" content="https://sparrowcide05-cay.github.io/img/og.png">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c3a2d'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23d08a3e' stroke-width='3'/></svg>">
   <link rel="preload" href="fontes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="estilo.css">
@@ -15,48 +18,67 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="hero">
-    <div class="hero-texto">
-      <h1>Cayo José César<br>Santos Cortes</h1>
-      <p class="papel">Técnico de informática certificado Samsung e estudante de Ciência da Computação em Uberlândia/MG.</p>
-      <p class="resumo">Passei os últimos anos abrindo notebooks e celulares para descobrir por que pararam de funcionar. Hoje levo o mesmo método para o software: medir, entender a causa e consertar de um jeito que dure.</p>
-      <nav class="acoes" aria-label="Contato principal">
-        <a class="botao" href="https://github.com/Sparrowcide05-cay">Ver meu GitHub</a>
-        <a class="botao secundario" href="mailto:cayojosecesar@gmail.com">Enviar e-mail</a>
-      </nav>
-    </div>
-
-    <figure class="placa" aria-label="Relatório de diagnóstico no estilo do pcdiag, uma das minhas ferramentas">
-      <div class="placa-topo">
-        <span class="led" aria-hidden="true"></span>
-        <span>pcdiag --cliente "Cayo"</span>
-      </div>
-      <pre id="relatorio"><span class="sec">▌ Trabalho</span>
- Técnico certificado Samsung
- Global Express, desde 03/2023
-
-<span class="sec">▌ Formação</span>
- Ciência da Computação · UNA (cursando)
- Técnico em Redes · IFTM
-
-<span class="sec">▌ Linguagens</span>
- Rust  Java  C#  PHP  JavaScript
-
-<span class="sec">▌ Diagnóstico</span>
- <span class="ok">[OK]</span> Aberto a oportunidades em
-      desenvolvimento e suporte</pre>
-      <figcaption>Saída inspirada no <a href="https://github.com/Sparrowcide05-cay/pcdiag">pcdiag</a>, meu diagnóstico de PCs em Rust.</figcaption>
-    </figure>
+  <header class="barra" id="barra">
+    <a class="marca" href="#topo" aria-label="Início">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="6"/><circle cx="16" cy="16" r="6.5"/><path d="M16 1v8M16 23v8M1 16h8M23 16h8"/></svg>
+      <span>Cayo Cortes</span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="botao pequeno" href="https://github.com/Sparrowcide05-cay">GitHub</a>
   </header>
 
-  <main id="conteudo">
-    <section class="secao" aria-labelledby="t-projetos">
-      <h2 id="t-projetos">Projetos</h2>
-      <p class="intro">Tudo com código aberto, testes automatizados e CI no GitHub Actions.</p>
+  <section class="hero" id="topo" aria-labelledby="nome">
+    <canvas id="trilhas" aria-hidden="true"></canvas>
+    <div class="hero-conteudo">
+      <h1 id="nome">Cayo José César<br>Santos Cortes</h1>
+      <div class="hero-grade">
+        <div class="hero-texto">
+          <p class="papel">Técnico de informática certificado Samsung e estudante de Ciência da Computação em Uberlândia/MG.</p>
+          <p class="resumo">Passei os últimos anos abrindo notebooks e celulares para descobrir por que pararam de funcionar. Hoje levo o mesmo método para o software: medir, entender a causa e consertar de um jeito que dure.</p>
+          <div class="acoes">
+            <a class="botao" href="#projetos">Ver projetos</a>
+            <a class="botao secundario" href="mailto:cayojosecesar@gmail.com">Enviar e-mail</a>
+          </div>
+          <p class="dica" id="dica-trilhas">Passe o cursor ou toque no fundo para ligar as trilhas.</p>
+        </div>
 
-      <article class="projeto destaque">
-        <div>
-          <h3>Ordens de Serviço API</h3>
+        <div class="terminal" aria-labelledby="titulo-terminal">
+          <div class="terminal-topo">
+            <span class="led" aria-hidden="true"></span>
+            <span id="titulo-terminal">terminal do Cayo</span>
+          </div>
+          <div class="terminal-saida" id="saida" role="log" aria-live="polite" tabindex="0"></div>
+          <form class="terminal-entrada" id="form-terminal" autocomplete="off">
+            <label for="comando">$</label>
+            <input id="comando" name="comando" spellcheck="false" autocapitalize="off" placeholder="digite ajuda" aria-describedby="atalhos-legenda">
+          </form>
+          <div class="atalhos" role="group" aria-labelledby="atalhos-legenda">
+            <span id="atalhos-legenda" class="sr">Comandos rápidos</span>
+            <button type="button" data-cmd="pcdiag">pcdiag</button>
+            <button type="button" data-cmd="sobre">sobre</button>
+            <button type="button" data-cmd="projetos">projetos</button>
+            <button type="button" data-cmd="contato">contato</button>
+            <button type="button" data-cmd="limpar">limpar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="conteudo">
+    <section class="secao" id="projetos" aria-labelledby="t-projetos">
+      <h2 id="t-projetos">Projetos</h2>
+      <p class="intro">Tudo com código aberto, testes automatizados e CI no GitHub Actions. Os blocos interativos abaixo reproduzem o que cada projeto faz.</p>
+
+      <article class="projeto" aria-labelledby="p-ordens">
+        <div class="projeto-texto">
+          <h3 id="p-ordens">Ordens de Serviço API</h3>
+          <p class="atualizado" data-repo="ordens-servico-api"></p>
           <p>Sistema para controlar o caminho de um aparelho na assistência técnica, da entrada ao reparo e à entrega. API REST e painel web escritos em Java 21 sem frameworks: servidor HTTP, roteador, JSON e gravação em arquivo feitos do zero.</p>
           <ul class="fatos">
             <li>Fluxo de status validado: a OS não pula etapas nem vai para aprovação sem orçamento</li>
@@ -66,32 +88,120 @@
           <p class="stack">Java 21 · HTML · CSS · JavaScript · Maven · Docker</p>
           <a class="link" href="https://github.com/Sparrowcide05-cay/ordens-servico-api">Código no GitHub</a>
         </div>
-        <img src="img/painel-ordens.png" width="1280" height="760" alt="Painel web com totais de ordens de serviço e uma tabela de aparelhos com status como Em reparo e Pronta" loading="lazy">
+
+        <div class="vitrine">
+          <div class="abas" role="tablist" aria-label="Visualizar Ordens de Serviço">
+            <button role="tab" id="aba-fluxo" aria-controls="painel-fluxo" aria-selected="true">Testar o fluxo</button>
+            <button role="tab" id="aba-painel" aria-controls="painel-painel" aria-selected="false" tabindex="-1">Painel web</button>
+          </div>
+          <div class="aba-painel" role="tabpanel" id="painel-fluxo" aria-labelledby="aba-fluxo">
+            <div class="fluxo" id="fluxo">
+              <p class="fluxo-os">OS nº 1042 · Galaxy S23 · tela trincada</p>
+              <ol class="fluxo-etapas" id="fluxo-etapas" aria-label="Etapas da ordem de serviço"></ol>
+              <div class="fluxo-acoes">
+                <button type="button" class="botao pequeno secundario-claro" id="fluxo-orcamento">Registrar orçamento de R$ 890,00</button>
+                <button type="button" class="botao pequeno fantasma" id="fluxo-reiniciar">Recomeçar</button>
+              </div>
+              <p class="fluxo-msg" id="fluxo-msg" role="status" aria-live="polite">Clique em uma etapa para mover a OS. Tente pular etapas para ver a validação.</p>
+              <ol class="fluxo-historico" id="fluxo-historico" aria-label="Histórico"></ol>
+            </div>
+          </div>
+          <div class="aba-painel" role="tabpanel" id="painel-painel" aria-labelledby="aba-painel" hidden>
+            <img src="img/painel-ordens.png" width="1280" height="760" alt="Painel web com totais de ordens de serviço e uma tabela de aparelhos com status como Em reparo e Pronta" loading="lazy">
+          </div>
+        </div>
       </article>
 
-      <article class="projeto">
-        <h3>pcdiag</h3>
-        <p>Ferramenta de linha de comando que examina um computador em menos de um segundo: processador, memória, discos, placa de vídeo e temperaturas. Aponta problemas como disco quase cheio ou sistema em HDD e gera um relatório em texto, Markdown ou JSON para anexar à ordem de serviço.</p>
-        <p class="stack">Rust · sysinfo · clap · testado em Windows, Linux e macOS</p>
-        <a class="link" href="https://github.com/Sparrowcide05-cay/pcdiag">Código no GitHub</a>
+      <article class="projeto" aria-labelledby="p-pcdiag">
+        <div class="projeto-texto">
+          <h3 id="p-pcdiag">pcdiag</h3>
+          <p class="atualizado" data-repo="pcdiag"></p>
+          <p>Ferramenta de linha de comando que examina um computador em menos de um segundo: processador, memória, discos, placa de vídeo e temperaturas. Aponta problemas como disco quase cheio ou sistema em HDD e gera um relatório para anexar à ordem de serviço.</p>
+          <p>Quer ver na prática? Rode <button type="button" class="cmd-inline" data-cmd="pcdiag">pcdiag</button> no terminal do topo e ele examina o aparelho que você está usando agora.</p>
+          <p class="stack">Rust · sysinfo · clap · testado em Windows, Linux e macOS</p>
+          <a class="link" href="https://github.com/Sparrowcide05-cay/pcdiag">Código no GitHub</a>
+        </div>
+
+        <div class="vitrine">
+          <div class="abas" role="tablist" aria-label="Formatos de saída do pcdiag">
+            <button role="tab" id="aba-texto" aria-controls="saida-texto" aria-selected="true">Texto</button>
+            <button role="tab" id="aba-md" aria-controls="saida-md" aria-selected="false" tabindex="-1">Markdown</button>
+            <button role="tab" id="aba-json" aria-controls="saida-json" aria-selected="false" tabindex="-1">JSON</button>
+          </div>
+<pre class="codigo aba-painel" role="tabpanel" id="saida-texto" aria-labelledby="aba-texto" tabindex="0"><span class="c-cmd">$ pcdiag --os 1234 --cliente "Maria"</span>
+<span class="c-sec">▌ Processador</span>
+ AMD Ryzen 7 5700G with Radeon Graphics
+ 8 núcleos / 16 threads · 3800 MHz · uso 7%
+
+<span class="c-sec">▌ Memória</span>
+ RAM  9.8 GiB / 15.9 GiB  [████████████░░░░░░░░] 62%
+
+<span class="c-sec">▌ Armazenamento</span>
+ C:\  HDD  21.3 GiB livres de 465.8 GiB  [███████████████████░] 95%
+
+<span class="c-sec">▌ Diagnóstico</span>
+ <span class="c-crit">[CRÍTICO]</span> Disco C:\: 95% cheio. Libere espaço com urgência.
+ <span class="c-info">[INFO]</span> Sistema em HDD. Trocar por SSD deixa o PC bem mais rápido.</pre>
+<pre class="codigo aba-painel" role="tabpanel" id="saida-md" aria-labelledby="aba-md" tabindex="0" hidden><span class="c-cmd">$ pcdiag -f markdown -s OS-1234.md</span>
+# Relatório de diagnóstico
+
+**OS nº:** 1234
+**Cliente:** Maria
+
+## Diagnóstico
+
+| Nível   | Componente | Observação                     |
+|---------|------------|--------------------------------|
+| CRÍTICO | Disco C:\  | 95% cheio (só 21.3 GiB livres) |
+| INFO    | Disco C:\  | Sistema em HDD                 |</pre>
+<pre class="codigo aba-painel" role="tabpanel" id="saida-json" aria-labelledby="aba-json" tabindex="0" hidden><span class="c-cmd">$ pcdiag -f json | jq '.alertas'</span>
+[
+  {
+    <span class="c-chave">"nivel"</span>: <span class="c-str">"critico"</span>,
+    <span class="c-chave">"componente"</span>: <span class="c-str">"Disco C:\\"</span>,
+    <span class="c-chave">"mensagem"</span>: <span class="c-str">"95% cheio (só 21.3 GiB livres)."</span>
+  },
+  {
+    <span class="c-chave">"nivel"</span>: <span class="c-str">"info"</span>,
+    <span class="c-chave">"componente"</span>: <span class="c-str">"Disco C:\\"</span>,
+    <span class="c-chave">"mensagem"</span>: <span class="c-str">"Sistema em HDD."</span>
+  }
+]</pre>
+        </div>
       </article>
 
-      <article class="projeto">
-        <h3>TauriTavern Android pt-BR</h3>
-        <p>Fork do <a href="https://github.com/Darkatse/TauriTavern">TauriTavern</a>, de Darkatse, com correções que achei usando o app todo dia no meu Galaxy S23: o app recarregava ao voltar do segundo plano, fechava sozinho com imagens grandes e perdia configurações. As mudanças ficam em patches sobre o código original, e o APK é compilado e publicado automaticamente.</p>
-        <p class="stack">Rust · Tauri · Kotlin · JavaScript · GitHub Actions · AGPL-3.0</p>
-        <a class="link" href="https://github.com/Sparrowcide05-cay/tauritavern-android-ptbr">Código no GitHub</a>
+      <article class="projeto" aria-labelledby="p-tauri">
+        <div class="projeto-texto">
+          <h3 id="p-tauri">TauriTavern Android pt-BR</h3>
+          <p class="atualizado" data-repo="tauritavern-android-ptbr"></p>
+          <p>Fork do <a href="https://github.com/Darkatse/TauriTavern">TauriTavern</a>, de Darkatse, com correções que encontrei usando o app todos os dias no meu Galaxy S23. As mudanças ficam em patches sobre o código original, e o APK é compilado e publicado automaticamente.</p>
+          <p class="stack">Rust · Tauri · Kotlin · JavaScript · GitHub Actions · AGPL-3.0</p>
+          <a class="link" href="https://github.com/Sparrowcide05-cay/tauritavern-android-ptbr">Código no GitHub</a>
+        </div>
+        <table class="antes-depois">
+          <caption class="sr">Problemas encontrados e correções</caption>
+          <thead><tr><th scope="col">Problema</th><th scope="col">Correção</th></tr></thead>
+          <tbody>
+            <tr><td>Recarregava tudo ao voltar do segundo plano</td><td>Serviço em primeiro plano sem limite diário no Android 14+</td></tr>
+            <tr><td>Fechava sozinho em listas com imagens grandes</td><td>Prévias de até 768×768 em vez de originais de até 25 MiB</td></tr>
+            <tr><td>Contexto escolhido voltava para 128k</td><td>Valor escolhido salvo à parte e restaurado</td></tr>
+            <tr><td>Telas de configuração em inglês</td><td>225 textos traduzidos para português</td></tr>
+          </tbody>
+        </table>
       </article>
 
-      <article class="projeto">
-        <h3>Este site</h3>
-        <p>Portfólio em HTML, CSS e JavaScript puros, sem frameworks nem etapa de build, publicado pelo GitHub Pages. Funciona com teclado, respeita a preferência por menos animação e se adapta ao celular.</p>
-        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
-        <a class="link" href="https://github.com/Sparrowcide05-cay/Sparrowcide05-cay.github.io">Código no GitHub</a>
+      <article class="projeto compacto" aria-labelledby="p-site">
+        <div class="projeto-texto">
+          <h3 id="p-site">Este site</h3>
+          <p class="atualizado" data-repo="Sparrowcide05-cay.github.io"></p>
+          <p>Portfólio em HTML, CSS e JavaScript puros, sem frameworks nem etapa de build. As trilhas do topo são desenhadas num canvas que pausa quando sai da tela, o terminal aceita comandos, e tudo funciona com teclado e respeita a opção de reduzir animações.</p>
+          <p class="stack">HTML · CSS · JavaScript · Canvas · GitHub Pages</p>
+          <a class="link" href="https://github.com/Sparrowcide05-cay/Sparrowcide05-cay.github.io">Código no GitHub</a>
+        </div>
       </article>
     </section>
 
-    <section class="secao" aria-labelledby="t-trajetoria">
+    <section class="secao" id="trajetoria" aria-labelledby="t-trajetoria">
       <h2 id="t-trajetoria">Trajetória</h2>
       <ol class="linha-tempo">
         <li>
@@ -112,8 +222,8 @@
       </ol>
     </section>
 
-    <section class="secao" aria-labelledby="t-habilidades">
-      <h2 id="t-habilidades">O que eu uso</h2>
+    <section class="secao" id="ferramentas" aria-labelledby="t-ferramentas">
+      <h2 id="t-ferramentas">O que eu uso</h2>
       <dl class="habilidades">
         <div><dt>Linguagens</dt><dd>Rust, Java, C#, PHP, JavaScript, HTML e CSS, Shell Script</dd></div>
         <div><dt>Ferramentas</dt><dd>Git e GitHub, GitHub Actions, Maven, Docker, Claude e outras ferramentas de IA</dd></div>
@@ -123,17 +233,20 @@
       </dl>
     </section>
 
-    <section class="secao contato" aria-labelledby="t-contato">
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
       <h2 id="t-contato">Vamos conversar</h2>
       <p>Procuro oportunidades em desenvolvimento de software, suporte técnico ou infraestrutura. O jeito mais rápido de falar comigo é por e-mail.</p>
       <p class="email"><a href="mailto:cayojosecesar@gmail.com">cayojosecesar@gmail.com</a></p>
-      <button class="botao secundario" type="button" id="copiar">Copiar e-mail</button>
+      <div class="acoes">
+        <button class="botao" type="button" id="copiar">Copiar e-mail</button>
+        <a class="botao secundario escuro" href="https://github.com/Sparrowcide05-cay">Ver meu GitHub</a>
+      </div>
       <p class="estado" id="estado" role="status" aria-live="polite"></p>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>Uberlândia/MG · <a href="https://github.com/Sparrowcide05-cay">github.com/Sparrowcide05-cay</a></p>
+    <p>Cayo José César Santos Cortes · Uberlândia/MG · <a href="https://github.com/Sparrowcide05-cay/Sparrowcide05-cay.github.io">código deste site</a></p>
   </footer>
 
   <script src="app.js"></script>
