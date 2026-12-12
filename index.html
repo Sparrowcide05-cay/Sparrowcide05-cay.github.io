@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cayo JCS Cortes · Técnico e desenvolvedor</title>
+  <meta name="description" content="Técnico de informática certificado Samsung e estudante de Ciência da Computação em Uberlândia/MG. Projetos em Rust, Java e web.">
+  <meta property="og:title" content="Cayo JCS Cortes · Técnico e desenvolvedor">
+  <meta property="og:description" content="Da bancada de reparo ao código: projetos em Rust, Java e web.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230c3a2d'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23d08a3e' stroke-width='3'/></svg>">
+  <link rel="preload" href="fontes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hero">
+    <div class="hero-texto">
+      <h1>Cayo<br>JCS Cortes</h1>
+      <p class="papel">Técnico de informática certificado Samsung e estudante de Ciência da Computação em Uberlândia/MG.</p>
+      <p class="resumo">Passei os últimos anos abrindo notebooks e celulares para descobrir por que pararam de funcionar. Hoje levo o mesmo método para o software: medir, entender a causa e consertar de um jeito que dure.</p>
+      <nav class="acoes" aria-label="Contato principal">
+        <a class="botao" href="https://github.com/Sparrowcide05-cay">Ver meu GitHub</a>
+        <a class="botao secundario" href="mailto:cayojosecesar@gmail.com">Enviar e-mail</a>
+      </nav>
+    </div>
+
+    <figure class="placa" aria-label="Relatório de diagnóstico no estilo do pcdiag, uma das minhas ferramentas">
+      <div class="placa-topo">
+        <span class="led" aria-hidden="true"></span>
+        <span>pcdiag --cliente "Cayo"</span>
+      </div>
+      <pre id="relatorio"><span class="sec">▌ Trabalho</span>
+ Técnico certificado Samsung
+ Global Express, desde 03/2023
+
+<span class="sec">▌ Formação</span>
+ Ciência da Computação · UNA (cursando)
+ Técnico em Redes · IFTM
+
+<span class="sec">▌ Linguagens</span>
+ Rust  Java  C#  PHP  JavaScript
+
+<span class="sec">▌ Diagnóstico</span>
+ <span class="ok">[OK]</span> Aberto a oportunidades em
+      desenvolvimento e suporte</pre>
+      <figcaption>Saída inspirada no <a href="https://github.com/Sparrowcide05-cay/pcdiag">pcdiag</a>, meu diagnóstico de PCs em Rust.</figcaption>
+    </figure>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao" aria-labelledby="t-projetos">
+      <h2 id="t-projetos">Projetos</h2>
+      <p class="intro">Tudo com código aberto, testes automatizados e CI no GitHub Actions.</p>
+
+      <article class="projeto destaque">
+        <div>
+          <h3>Ordens de Serviço API</h3>
+          <p>Sistema para controlar o caminho de um aparelho na assistência técnica, da entrada ao reparo e à entrega. API REST e painel web escritos em Java 21 sem frameworks: servidor HTTP, roteador, JSON e gravação em arquivo feitos do zero.</p>
+          <ul class="fatos">
+            <li>Fluxo de status validado: a OS não pula etapas nem vai para aprovação sem orçamento</li>
+            <li>Valores em BigDecimal e gravação atômica do arquivo de dados</li>
+            <li>25 testes com JUnit 5, incluindo requisições HTTP reais</li>
+          </ul>
+          <p class="stack">Java 21 · HTML · CSS · JavaScript · Maven · Docker</p>
+          <a class="link" href="https://github.com/Sparrowcide05-cay/ordens-servico-api">Código no GitHub</a>
+        </div>
+        <img src="img/painel-ordens.png" width="1280" height="760" alt="Painel web com totais de ordens de serviço e uma tabela de aparelhos com status como Em reparo e Pronta" loading="lazy">
+      </article>
+
+      <article class="projeto">
+        <h3>pcdiag</h3>
+        <p>Ferramenta de linha de comando que examina um computador em menos de um segundo: processador, memória, discos, placa de vídeo e temperaturas. Aponta problemas como disco quase cheio ou sistema em HDD e gera um relatório em texto, Markdown ou JSON para anexar à ordem de serviço.</p>
+        <p class="stack">Rust · sysinfo · clap · testado em Windows, Linux e macOS</p>
+        <a class="link" href="https://github.com/Sparrowcide05-cay/pcdiag">Código no GitHub</a>
+      </article>
+
+      <article class="projeto">
+        <h3>TauriTavern Android pt-BR</h3>
+        <p>Fork do <a href="https://github.com/Darkatse/TauriTavern">TauriTavern</a>, de Darkatse, com correções que achei usando o app todo dia no meu Galaxy S23: o app recarregava ao voltar do segundo plano, fechava sozinho com imagens grandes e perdia configurações. As mudanças ficam em patches sobre o código original, e o APK é compilado e publicado automaticamente.</p>
+        <p class="stack">Rust · Tauri · Kotlin · JavaScript · GitHub Actions · AGPL-3.0</p>
+        <a class="link" href="https://github.com/Sparrowcide05-cay/tauritavern-android-ptbr">Código no GitHub</a>
+      </article>
+
+      <article class="projeto">
+        <h3>Este site</h3>
+        <p>Portfólio em HTML, CSS e JavaScript puros, sem frameworks nem etapa de build, publicado pelo GitHub Pages. Funciona com teclado, respeita a preferência por menos animação e se adapta ao celular.</p>
+        <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
+        <a class="link" href="https://github.com/Sparrowcide05-cay/Sparrowcide05-cay.github.io">Código no GitHub</a>
+      </article>
+    </section>
+
+    <section class="secao" aria-labelledby="t-trajetoria">
+      <h2 id="t-trajetoria">Trajetória</h2>
+      <ol class="linha-tempo">
+        <li>
+          <time>06/2025 – hoje</time>
+          <h3>Bacharelado em Ciência da Computação</h3>
+          <p>Centro Universitário UNA, Uberlândia/MG.</p>
+        </li>
+        <li>
+          <time>03/2023 – hoje</time>
+          <h3>Técnico de informática certificado Samsung</h3>
+          <p>Global Express, empresa própria e assistência autorizada Samsung. Diagnóstico e reparo de computadores, celulares e eletrônicos, análise de componentes em nível de placa, recuperação de sistemas e atendimento ao cliente.</p>
+        </li>
+        <li>
+          <time>02/2022 – 06/2023</time>
+          <h3>Técnico em Redes de Computadores</h3>
+          <p>Instituto Federal do Triângulo Mineiro (IFTM), campus Uberlândia.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="secao" aria-labelledby="t-habilidades">
+      <h2 id="t-habilidades">O que eu uso</h2>
+      <dl class="habilidades">
+        <div><dt>Linguagens</dt><dd>Rust, Java, C#, PHP, JavaScript, HTML e CSS, Shell Script</dd></div>
+        <div><dt>Ferramentas</dt><dd>Git e GitHub, GitHub Actions, Maven, Docker, Claude e outras ferramentas de IA</dd></div>
+        <div><dt>Infraestrutura</dt><dd>Redes de computadores, Windows e Linux</dd></div>
+        <div><dt>Hardware</dt><dd>Manutenção de computadores e celulares, eletrônica e análise de componentes</dd></div>
+        <div><dt>Organização</dt><dd>Scrum e Kanban, planejamento de projetos, documentação técnica</dd></div>
+      </dl>
+    </section>
+
+    <section class="secao contato" aria-labelledby="t-contato">
+      <h2 id="t-contato">Vamos conversar</h2>
+      <p>Procuro oportunidades em desenvolvimento de software, suporte técnico ou infraestrutura. O jeito mais rápido de falar comigo é por e-mail.</p>
+      <p class="email"><a href="mailto:cayojosecesar@gmail.com">cayojosecesar@gmail.com</a></p>
+      <button class="botao secundario" type="button" id="copiar">Copiar e-mail</button>
+      <p class="estado" id="estado" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Uberlândia/MG · <a href="https://github.com/Sparrowcide05-cay">github.com/Sparrowcide05-cay</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

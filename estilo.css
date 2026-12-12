@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "Archivo";
+  src: url("fontes/archivo-latin-wdth-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+}
+@font-face { font-family: "JetBrains Mono"; src: url("fontes/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fontes/jetbrains-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+/* Paleta tirada de uma placa de circuito: máscara de solda verde, trilhas de cobre e serigrafia clara. */
+:root {
+  --placa: #0c3a2d;
+  --placa-escura: #072a20;
+  --cobre: #d08a3e;
+  --cobre-escuro: #9a5f22;
+  --serigrafia: #eef0e8;
+  --papel: #f7f6f1;
+  --tinta: #17211d;
+  --cinza: #55615b;
+  --linha: #d7dbd2;
+  --largura: 1120px;
+  --texto: "Archivo", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+}
+a { color: var(--cobre-escuro); text-underline-offset: 3px; }
+a:hover { color: var(--placa); }
+:focus-visible { outline: 3px solid var(--cobre); outline-offset: 3px; border-radius: 3px; }
+
+.pular { position: absolute; left: -9999px; }
+.pular:focus { left: 16px; top: 16px; background: var(--serigrafia); padding: 8px 12px; z-index: 10; }
+
+/* ---------------------------------------------------------------- topo */
+.hero {
+  background: var(--placa);
+  /* trilhas de cobre discretas no fundo */
+  background-image:
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(208, 138, 62, .12) calc(100% - 1px)),
+    linear-gradient(0deg, transparent 0 calc(100% - 1px), rgba(208, 138, 62, .08) calc(100% - 1px));
+  background-size: 48px 48px;
+  color: var(--serigrafia);
+  padding: clamp(48px, 8vw, 104px) max(24px, calc((100vw - var(--largura)) / 2 + 24px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+h1 {
+  font-size: clamp(3rem, 9vw, 6.4rem);
+  line-height: .9;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -.02em;
+  margin: 0 0 28px;
+}
+.papel { font-size: 1.25rem; font-weight: 600; margin: 0 0 14px; max-width: 34ch; }
+.resumo { color: #c9d3cc; margin: 0 0 32px; max-width: 46ch; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.botao {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  border: 2px solid var(--cobre);
+  background: var(--cobre);
+  color: var(--placa-escura);
+  cursor: pointer;
+}
+.botao:hover { background: #e09c52; color: var(--placa-escura); }
+.botao.secundario { background: transparent; color: inherit; }
+.botao.secundario:hover { background: rgba(208, 138, 62, .15); }
+
+/* o relatório: o único elemento "barulhento" da página */
+.placa {
+  margin: 0;
+  background: var(--placa-escura);
+  border: 1px solid rgba(208, 138, 62, .45);
+  border-radius: 10px;
+  box-shadow: 0 0 0 6px rgba(7, 42, 32, .6), 0 24px 60px rgba(0, 0, 0, .35);
+  overflow: hidden;
+}
+.placa-topo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(208, 138, 62, .3);
+  font-family: var(--mono); font-size: .8rem; color: #9fb5a9;
+}
+.led { width: 9px; height: 9px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 8px #5fd38d; }
+.placa pre {
+  margin: 0;
+  padding: 20px 20px 24px;
+  font-family: var(--mono);
+  font-size: clamp(.78rem, 1.4vw, .92rem);
+  line-height: 1.65;
+  color: var(--serigrafia);
+  white-space: pre-wrap;
+  min-height: 21em;
+}
+.placa .sec { color: var(--cobre); font-weight: 600; }
+.placa .ok { color: #5fd38d; font-weight: 600; }
+.placa figcaption { padding: 0 20px 16px; font-size: .8rem; color: #9fb5a9; }
+.placa figcaption a { color: var(--cobre); }
+.cursor { display: inline-block; width: .6em; background: var(--cobre); animation: piscar 1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }
+
+/* ---------------------------------------------------------------- seções */
+main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
+.secao { padding: clamp(56px, 8vw, 96px) 0 0; }
+h2 {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+  margin: 0 0 10px;
+}
+.intro { color: var(--cinza); margin: 0 0 36px; }
+h3 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 8px; font-variation-settings: "wdth" 105; }
+
+/* projetos: uma lista com linhas de "trilha", não uma grade de cartões iguais */
+.projeto {
+  border-top: 2px solid var(--tinta);
+  padding: 28px 0 32px;
+  max-width: 72ch;
+}
+.projeto p { margin: 0 0 12px; }
+.projeto.destaque {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: start;
+}
+.projeto.destaque img {
+  width: 100%; height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
+  box-shadow: 0 18px 40px rgba(12, 58, 45, .14);
+}
+.fatos { margin: 0 0 14px; padding-left: 1.1em; }
+.fatos li { margin-bottom: 4px; }
+.fatos li::marker { color: var(--cobre); }
+.stack { font-size: .92rem; color: var(--cinza); }
+.link { font-weight: 700; }
+
+/* trajetória: uma sequência real no tempo */
+.linha-tempo { list-style: none; margin: 32px 0 0; padding: 0; border-left: 2px solid var(--cobre); }
+.linha-tempo li { position: relative; padding: 0 0 32px 28px; max-width: 70ch; }
+.linha-tempo li::before {
+  content: ""; position: absolute; left: -8px; top: 7px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--papel); border: 3px solid var(--cobre);
+}
+.linha-tempo time { font-weight: 700; color: var(--cobre-escuro); font-size: .95rem; }
+.linha-tempo p { margin: 0; color: var(--cinza); }
+
+.habilidades { margin: 32px 0 0; display: grid; gap: 0; }
+.habilidades div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--linha); }
+.habilidades dt { font-weight: 700; }
+.habilidades dd { margin: 0; }
+
+.contato { padding-bottom: 72px; }
+.contato > p { max-width: 58ch; }
+.email { font-size: clamp(1.3rem, 3.5vw, 2rem); font-weight: 800; font-variation-settings: "wdth" 110; margin: 18px 0; overflow-wrap: anywhere; }
+.email a { color: var(--placa); text-decoration-color: var(--cobre); text-decoration-thickness: 3px; }
+.contato .botao.secundario { color: var(--placa); }
+.estado { color: var(--placa); font-weight: 600; min-height: 1.6em; }
+
+.rodape { background: var(--placa); color: #c9d3cc; padding: 24px; text-align: center; font-size: .92rem; }
+.rodape p { margin: 0; }
+.rodape a { color: var(--cobre); }
+
+/* ---------------------------------------------------------------- celular */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .projeto.destaque { grid-template-columns: 1fr; gap: 20px; }
+  .habilidades div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+}
